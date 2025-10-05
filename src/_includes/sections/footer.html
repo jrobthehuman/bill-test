@@ -1,0 +1,89 @@
+<!-- ============================================ -->
+<!--                   Footer                     -->
+<!-- ============================================ -->
+
+<footer id="cs-footer-275">
+    <div class="cs-container">
+        <!-- Contact Info - Left Column -->
+        <div class="cs-info-group">
+            <ul class="cs-contact">
+                <li class="cs-contact-li">
+                    <a class="cs-contact-link" href="#"><b>{{ client.name }}</b></a>
+                </li>
+                <li class="cs-contact-li">
+                    <a class="cs-contact-link" href="#">License #{{ client.licenseNumber }}</a>
+                </li>
+                <li class="cs-contact-li">
+                    <a class="cs-contact-link cs-address" href="{{ client.address.mapLink }}" target="_blank" rel="noopener">
+                        {{ client.address.lineOne }}<br> {{ client.address.lineTwo }}<br>
+                        {{ client.address.city }}, {{ client.address.state }}
+                        {{ client.address.zip }}
+                    </a>
+                </li>
+            </ul>
+            <p class="cs-disclaimer">
+                Supervision sessions available online to serve associates throughout Texas.
+            </p>
+        </div>
+
+        <!-- Navigation Links - Middle Column -->
+        <nav class="cs-nav-group">
+            <ul class="cs-nav">
+                <li class="cs-nav-li">
+                    <a class="cs-nav-link" href="/#home">Home</a>
+                </li>
+                <li class="cs-nav-li">
+                    <a class="cs-nav-link" href="/#about-bill">About Bill</a>
+                </li>
+                <li class="cs-nav-li">
+                    <a class="cs-nav-link" href="/#supervision">Supervision</a>
+                </li>
+                <li class="cs-nav-li">
+                    <a class="cs-nav-link" href="/#right-fit">Right Fit</a>
+                </li>
+                <li class="cs-nav-li">
+                    <a class="cs-nav-link" href="/#contact">Contact</a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Social Icons - Right Column -->
+        <div class="cs-social-group">
+            <div class="cs-social">
+                <a class="cs-social-link" aria-label="visit Psychology Today profile" href="{{ client.socials.psychologyToday }}" target="_blank" rel="noopener">
+                    <img class="cs-social-img-psy" aria-hidden="true" loading="lazy" decoding="async" src="/assets/svgs/psychologytoday.svg" alt="psychology today" width="24" height="25">
+                </a>
+                <a class="cs-social-link" aria-label="visit Alma profile" href="{{ client.socials.alma }}" target="_blank" rel="noopener">
+                    <img class="cs-social-img" aria-hidden="true" loading="lazy" decoding="async" src="/assets/svgs/alma.svg" alt="alma" width="70" height="25">
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <hr class="cs-footer-divider">
+
+    <div class="cs-container bottom-container">
+            <p class="cs-copyright">
+                &copy; <span id="current-year"></span> {{ client.name }}. All rights reserved.
+            </p>
+        <ul class="cs-nav bottom-nav">
+            <li class="cs-nav-li bottom-link">
+                <a class="cs-nav-link-bottom" href="/privacy-policy/">Privacy Policy</a>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Credits Section -->
+    <div class="cs-container cs-credits">
+        <div class="cs-credits-row">
+            <img class="cs-credits-icon" aria-hidden="true" loading="lazy" decoding="async" src="/assets/svgs/quietmindwebdesign.svg" alt="Quiet Mind Web Design" width="32" height="32">
+            <p class="cs-credits-text">
+                Mindfully designed by <a href="https://quietmindwebdesign.com" target="_blank" rel="noopener">Quiet Mind Web Design</a>
+            </p>
+        </div>
+    </div>
+
+        <script>
+            document.getElementById("current-year").textContent = new Date().getFullYear();
+        </script>
+</footer>

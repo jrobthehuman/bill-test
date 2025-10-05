@@ -1,0 +1,110 @@
+---
+title: "About | Code Stitch Web Designs"
+description: "Meta description for the page"
+permalink: "/therapy-services/"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="preload" as="image" href="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 600 }) | avif %}"/>
+    <link rel="preload" as="image" href="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 482, height: 536 }) | avif %}"/>
+    <link rel="stylesheet" href="/assets/css/therapy-services.css"/>
+{% endblock %}
+
+{% block body %}
+
+    <!-- ============================================ -->
+    <!--                   Banner                     -->
+    <!-- ============================================ -->
+
+    <div id="banner-310">
+        <div class="cs-container">
+            <h1 class="title">Services</h1>
+            <p class="text">I work with children (ages 5+), teens, and the parents who support them. Families often reach out during times of stress, transition, or emotional overwhelm—when things just aren’t working and something needs to shift.</p>
+        </div>
+        <!--Background Image-->
+        <picture class="cs-background">
+            <!--Mobile Image-->
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | avif %}" type="image/avif">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | webp %}" type="image/webp">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | jpeg %}" type="image/jpeg">
+            <!--Tablet Image-->
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | avif %}" type="image/avif">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | webp %}" type="image/webp">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | jpeg %}" type="image/jpeg">
+            <!--Desktop Image-->
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | avif %}" type="image/avif">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | webp %}" type="image/webp">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | jpeg %}" type="image/jpeg">
+            <img src="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | jpeg %}" alt="library" width="1440" height="413" loading="eager" decoding="async">
+        </picture>
+    </div>
+
+    <!-- ============================================ -->
+    <!--                 Side By Side                 -->
+    <!-- ============================================ -->
+
+    <section id="about">
+        <div class="cs-container">
+            <!-- Left Image Section -->
+            <div class="cs-image-group">
+                <picture class="cs-picture">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/therapy-services.jpg" | resize({ width: 600, height: 900 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/therapy-services.jpg" | resize({ width: 600, height: 900 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/therapy-services.jpg" | resize({ width: 600, height: 900 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/therapy-services.jpg" | resize({ width: 450, height: 800 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/therapy-services.jpg" | resize({ width: 450, height: 800 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/therapy-services.jpg" | resize({ width: 450, height: 800 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/therapy-services.jpg" | resize({ width: 600, height: 640 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/therapy-services.jpg" | resize({ width: 600, height: 640 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/therapy-services.jpg" | resize({ width: 600, height: 640 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/therapy-services.jpg" | resize({ width: 600, height: 400 }) | jpeg %}" alt="Therapy Services" width="600" height="640" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <!-- Right Content Section-->
+            <div class="cs-content">
+                <span class="topper">Therapy Services</span>
+                <h2 class="title">How I Can Help</h2>
+                <p class="text">
+                    Whether your child is struggling with anxiety, big emotions, or behavioral challenges, therapy can offer a calm, supportive space to make sense of what’s going on—and to start building new ways forward.
+                </p>
+                <h3 class="title">Common Reasons Families Reach Out</h3>
+                <ul>
+                    <li>Anxiety, fears, or excessive worry</li>
+                    <li>Emotional outbursts, meltdowns, or shutdowns</li>
+                    <li>Trouble with friendships or social situations</li>
+                    <li>Perfectionism, self-criticism, or low self-esteem</li>
+                    <li>School stress, refusal, or behavioral concerns</li>
+                    <li>Family transitions (divorce, relocation, grief)</li>
+                    <li>Parent-child conflict or communication difficulties</li>
+                </ul>
+                <h2 class="title">What to Expect</h2>
+                <p class="text">
+                    Every child is different, and therapy is tailored to meet them where they are.
+                </p>
+                <p class="text">
+                    For younger kids, sessions often include play, art, movement, or storytelling—tools that help them express what they may not yet have words for. With teens, therapy tends to be more conversational, focusing on emotional insight, identity, relationships, and practical coping tools.
+                </p>
+                <p class="text">
+                    I collaborate closely with parents throughout the process. You’ll receive regular updates, reflections, and guidance you can use at home. At the same time, I hold your child’s privacy—because trust is essential to meaningful growth. Kids need to know they can speak freely in order to feel safe and supported.
+                </p>
+                <h3 class="title">Session Details</h3>
+                <ul>
+                    <li>$180 per 50-minute session</li>
+                    <li>$180 per 50-minute session</li>
+                    <li>In-person sessions in Pasadena, CA</li>
+                    <li>Online therapy available across California</li>
+                    <li>I’m not in-network with insurance, but I can provide superbills for reimbursement</li>
+                </ul>
+                <p class="text">Have questions? See my FAQ or get in touch.</p>
+            </div>
+        </div>
+    </section>
+
+    {% include 'sections/cta.html' %}
+
+{% endblock %}

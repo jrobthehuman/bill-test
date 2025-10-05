@@ -1,0 +1,74 @@
+---
+title: "About | Code Stitch Web Designs"
+description: "Meta description for the page"
+permalink: "/good-faith-estimate/"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="preload" as="image" href="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 600 }) | avif %}"/>
+    <link rel="preload" as="image" href="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 482, height: 536 }) | avif %}"/>
+    <link rel="stylesheet" href="/assets/css/gfe.css"/>
+{% endblock %}
+
+{% block body %}
+
+    <!-- ============================================ -->
+    <!--                   Banner                     -->
+    <!-- ============================================ -->
+
+    <div id="banner-310">
+        <div class="cs-container">
+            <h1 class="title">Good Faith Estimate</h1>
+        </div>
+        <!--Background Image-->
+        <picture class="cs-background">
+            <!--Mobile Image-->
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | avif %}" type="image/avif">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | webp %}" type="image/webp">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | jpeg %}" type="image/jpeg">
+            <!--Tablet Image-->
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | avif %}" type="image/avif">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | webp %}" type="image/webp">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | jpeg %}" type="image/jpeg">
+            <!--Desktop Image-->
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | avif %}" type="image/avif">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | webp %}" type="image/webp">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | jpeg %}" type="image/jpeg">
+            <img src="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | jpeg %}" alt="library" width="1440" height="413" loading="eager" decoding="async">
+        </picture>
+    </div>
+
+    <!-- ============================================ -->
+    <!--                     Content                  -->
+    <!-- ============================================ -->
+
+    <section id="gfe">
+        <div class="cs-container">
+            <div class="cs-content">
+                <p class="text">
+                    You have the right to receive a “Good Faith Estimate” explaining how much your medical and mental health care will cost. 
+                </p>
+                <p class="text">
+                    Under the law, health care providers need to give patients who don’t have insurance or who are not using insurance an estimate of the expected charges for medical services, including psychotherapy services.  
+                </p>
+                <p class="text">
+                    You have the right to receive a Good Faith Estimate for the total expected cost of any non-emergency healthcare services, including psychotherapy services. 
+                </p>
+                <p class="text">
+                    You can ask your health care provider, and any other provider you choose, for a Good Faith Estimate before you schedule a service.                   
+                </p>
+                <p class="text">
+                    If you receive a bill that is at least $400 more than your Good Faith Estimate, you can dispute the bill. Make sure to save a copy or picture of your Good Faith Estimate.             
+                </p>
+                <p class="text">
+                    For questions or more information about your right to a Good Faith Estimate, visit <a href="https://www.cms.gov/nosurprises">www.cms.gov/nosurprises</a> or call <a href="tel:8009853059">(800) 985-3059</a>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    {% include 'sections/cta.html' %}
+
+{% endblock %}

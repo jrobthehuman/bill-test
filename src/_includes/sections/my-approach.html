@@ -1,0 +1,41 @@
+<!-- ============================================ -->
+<!--                  approach Section               -->
+<!-- ============================================ -->
+<link rel="stylesheet" href="/assets/css/my-approach.css">
+
+    <section id="approach">
+        <div class="approach-container">
+                    {# <img src="/assets/svgs/approach-vector.svg" class="background" aria-hidden="true" loading="lazy" decoding="async"> #}
+ 
+            <!-- Left Image Section -->
+            <div class="approach-image-group">
+                <picture class="approach-picture">
+                    <!--Mobile Image-->
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/my-approach.jpg" | resize({ width: 600, height: 900 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/my-approach.jpg" | resize({ width: 600, height: 900 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/my-approach.jpg" | resize({ width: 600, height: 900 }) | jpeg %}" type="image/jpeg">
+                    <!--Tablet Image-->
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/my-approach.jpg" | resize({ width: 450, height: 800 }) | avif %}" type="image/avif">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/my-approach.jpg" | resize({ width: 450, height: 800 }) | webp %}" type="image/webp">
+                    <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/my-approach.jpg" | resize({ width: 450, height: 800 }) | jpeg %}" type="image/jpeg">
+                    <!--Desktop Image-->
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/my-approach.jpg" | resize({ width: 450, height: 800 }) | avif %}" type="image/avif">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/my-approach.jpg" | resize({ width: 450, height: 800 }) | webp %}" type="image/webp">
+                    <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/my-approach.jpg" | resize({ width: 450, height: 800 }) | jpeg %}" type="image/jpeg">
+                    <img src="{% getUrl "/assets/images/my-approach.jpg" | resize({ width: 450, height: 800 }) | jpeg %}" alt="Dr. Maya Ellison" width="2880" height="1920" loading="lazy" decoding="async">
+                </picture>
+            </div>
+            <!-- Right Content Section-->
+            <div class="approach-content">
+                <span class="topper">My Approach</span>
+                <h2 class="title">A Warm and Collaborative Approach to Therapy for Children and Families</h2>
+                <p class="text">
+                    I aim to make therapy a place of curiosity, growth and emotional safety. Kids and teens are free to be playful, messy and real in our time together.
+                </p>
+                <p class="text">
+                    I use play-based and trauma-informed approaches to help children explore their emotions at their own pace—whether that’s through art, storytelling, games or quiet reflection.                </p>
+                <p class="text">
+                    I’ll meet your child where they are while keeping an eye on the goals we’ve set together. For parents, I offer steady guidance, thoughtful insight and practical tools to use between sessions.                </p>
+            </div>
+        </div>
+    </section>

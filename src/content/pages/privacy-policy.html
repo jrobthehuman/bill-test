@@ -1,0 +1,82 @@
+---
+title: "About | Code Stitch Web Designs"
+description: "Meta description for the page"
+permalink: "/privacy-policy/"
+---
+
+{% extends "layouts/base.html" %}
+
+{% block head %}
+    <link rel="preload" as="image" href="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 600 }) | avif %}"/>
+    <link rel="preload" as="image" href="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 482, height: 536 }) | avif %}"/>
+    <link rel="stylesheet" href="/assets/css/privacy-policy.css"/>
+{% endblock %}
+
+{% block body %}
+
+    <!-- ============================================ -->
+    <!--                   Banner                     -->
+    <!-- ============================================ -->
+
+    <div id="banner-310">
+        <div class="cs-container">
+            <h1 class="title">Privacy Policy</h1>
+            <p class="text">Your privacy is important to us. This policy explains what information we collect and how we use it.</p>
+        </div>
+        <!--Background Image-->
+        <picture class="cs-background">
+            <!--Mobile Image-->
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | avif %}" type="image/avif">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | webp %}" type="image/webp">
+            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | jpeg %}" type="image/jpeg">
+            <!--Tablet Image-->
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | avif %}" type="image/avif">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | webp %}" type="image/webp">
+            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | jpeg %}" type="image/jpeg">
+            <!--Desktop Image-->
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | avif %}" type="image/avif">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | webp %}" type="image/webp">
+            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | jpeg %}" type="image/jpeg">
+            <img src="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | jpeg %}" alt="library" width="1440" height="413" loading="eager" decoding="async">
+        </picture>
+    </div>
+
+    <!-- ============================================ -->
+    <!--                     Content                  -->
+    <!-- ============================================ -->
+
+    <section id="privacy-policy">
+        <div class="cs-container">
+            <div class="cs-content">
+                <h2 class="title">Information We Collect</h2>
+                <p class="text">
+                    We do not use cookies or collect any personal information when you browse our website.
+                </p>
+                <p class="text">
+                    If you choose to contact us through our website’s contact form, we will receive the following information:
+                </p>
+                <ul>
+                    <li>Your name</li>
+                    <li>Your email address</li>
+                    <li>The contents of your message</li>
+                </ul>
+                <br>
+                <h2 class="title">How We Use Your Information</h2>
+                <p class="text">
+                    We only use the information you provide to read and respond to your message and offer appropriate services if requested. We do not share your information with anyone outside our practice.
+                </p>
+                <h2 class="title">Data Security and Retention</h2>
+                <p class="text">
+                    Your message and contact details are handled with care. We store form submissions for no longer than 30 days, after which they are deleted.
+                </p>
+                <h2 class="title">Contact</h2>
+                <p class="text">
+                    If you have any questions about this policy or how your information is handled, please <a href="/contact/">contact me directly</a>.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    {% include 'sections/cta.html' %}
+
+{% endblock %}

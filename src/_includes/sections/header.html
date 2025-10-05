@@ -1,0 +1,62 @@
+<!-- ============================================ -->
+<!--                 Navigation                   -->
+<!-- ============================================ -->
+
+<header id="cs-navigation">
+    <div class="cs-container">
+        <!--Nav Logo-->
+        <a href="/" class="cs-logo" aria-label="back to home">
+            <img src="/assets/svgs/texas.svg" alt="logo" width="52" height="52" aria-hidden="true" decoding="async">
+        <span class="text">Bill Deggs, LPC-S</span>
+        </a>
+        <!--Navigation List-->
+        <nav class="cs-nav" role="navigation">
+            <!--Mobile Nav Toggle-->
+            <button class="cs-toggle" aria-label="mobile menu toggle">
+                <div class="cs-box" aria-hidden="true">
+                    <span class="cs-line cs-line1" aria-hidden="true"></span>
+                    <span class="cs-line cs-line2" aria-hidden="true"></span>
+                    <span class="cs-line cs-line3" aria-hidden="true"></span>
+                </div>
+            </button>
+            <!-- We need a wrapper div so we can set a fixed height on the cs-ul in case the nav list gets too long from too many dropdowns being opened and needs to have an overflow scroll. This wrapper acts as the background so it can go the full height of the screen and not cut off any overflowing nav items while the cs-ul stops short of the bottom of the screen, which keeps all nav items in view no matter how mnay there are-->
+            <div class="cs-ul-wrapper">
+                <ul id="cs-expanded" class="cs-ul" aria-expanded="false">
+                    <li class="cs-li">
+                        <a href="/#home" class="cs-li-link">
+                            Home
+                        </a>
+                    </li>
+                    <li class="cs-li">
+                        <a href="/#about-bill" class="cs-li-link">
+                            About Bill
+                        </a>
+                    </li>
+                    <li class="cs-li">
+                        <a href="/#supervision" class="cs-li-link">
+                            Supervision
+                        </a>
+                    </li>
+                    <li class="cs-li">
+                        <a href="/#right-fit" class="cs-li-link">
+                            Right Fit
+                        </a>
+                    </li>
+                    <li class="cs-li cs-hide-on-desktop">
+                        <a href="/#contact" class="cs-li-link">
+                            Contact
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </nav>
+        <a href="/#contact" class="cs-button-solid cs-nav-button">Contact</a>
+        <!--Dark Mode toggle-->
+
+            <button id="dark-mode-toggle" aria-label="dark mode toggle">
+            <img class="ellipse" aria-hidden="true" src="/assets/svgs/ellipse-1.svg" decoding="async" alt="moon" width="15" height="15">
+            <img class="cs-moon" aria-hidden="true" src="/assets/svgs/moon.svg" decoding="async" alt="moon" width="15" height="15">
+            <img class="cs-sun" aria-hidden="true" src="/assets/svgs/sun.svg" decoding="async" alt="sun" width="15" height="15">
+        </button>
+    </div>
+</header>

@@ -1,0 +1,71 @@
+<!-- ============================================ -->
+<!--                  welcome Section               -->
+<!-- ============================================ -->
+<link rel="stylesheet" href="/assets/css/welcome.css">
+    <section id="welcome">
+        <div class="welcome-wrapper">
+            <!-- Main Introduction Component -->
+            <div class="welcome-container">
+                <!-- Left Image Section -->
+                <div class="welcome-image-group">
+                    <picture class="welcome-picture">
+                        <!--Mobile Image-->
+                        <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/bill-deggs.png" | resize({ width: 600, height: 640 }) | avif %}" type="image/avif">
+                        <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/bill-deggs.png" | resize({ width: 600, height: 640 }) | webp %}" type="image/webp">
+                        <source media="(max-width: 600px)" srcset="{% getUrl "/assets/images/bill-deggs.png" | resize({ width: 600, height: 640 }) | png %}" type="image/png">
+                        <!--Tablet Image-->
+                        <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/bill-deggs.png" | resize({ width: 450, height: 480 }) | avif %}" type="image/avif">
+                        <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/bill-deggs.png" | resize({ width: 450, height: 480 }) | webp %}" type="image/webp">
+                        <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/images/bill-deggs.png" | resize({ width: 450, height: 480 }) | png %}" type="image/png">
+                        <!--Desktop Image-->
+                        <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/bill-deggs.png" | resize({ width: 600, height: 640 }) | avif %}" type="image/avif">
+                        <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/bill-deggs.png" | resize({ width: 600, height: 640 }) | webp %}" type="image/webp">
+                        <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/images/bill-deggs.png" | resize({ width: 600, height: 640 }) | png %}" type="image/png">
+                        <img src="{% getUrl "/assets/images/bill-deggs.png" | resize({ width: 600, height: 640 }) | png %}" alt="Bill Deggs" width="600" height="640" loading="lazy" decoding="async">
+                    </picture>
+                </div>
+                <!-- Right Content Section-->
+                <div class="welcome-content">
+                    <span class="topper">Introduction</span>
+                    <h2 class="title">Here to Support Your Growth</h2>
+                    <p class="text">
+                        Hi, I'm Bill. I understand that starting your career as a therapist can feel overwhelming. Those early days are filled with questions, uncertainty and pressure to "get it right" with every client.
+                    </p>
+                    <p class="text">
+                        Fortunately, you have support. Clinical supervision helps bridge the gap between training and confidence, and I'm here to help guide you every step of the way.
+                    </p>
+                    <p class="text">
+                        My approach to supervision is grounded in curiosity, growth and practical advice. I encourage you to ask questions, embrace learning opportunities and admit when you need guidance. Ultimately, I want to help you become the therapist you want to be.
+                    </p>
+                    <p class="text">
+                        When I'm not in session, you'll find me hiking, kayaking, biking, reading or diving into video games, board games and D&D.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Experience, Education & Training Section -->
+            <div class="welcome-experience">
+                <div class="experience-container">
+                    <div class="experience-heading">
+                        <h3 class="experience-title">Experience, Education & Training</h3>
+                    </div>
+                    <div class="experience-content">
+                        <div class="experience-column">
+                            <h4 class="experience-subtitle">My Background</h4>
+                            <ul class="experience-list">
+                                <li>In practice since 2017</li>
+                                <li>Attended McNeese State University, Psychology, Graduated 2017</li>
+                            </ul>
+                        </div>
+                        <div class="experience-column">
+                            <h4 class="experience-subtitle">Licenses</h4>
+                            <ul class="experience-list">
+                                <li>Licensed Professional Counselor-Supervisor (License #TX 82235)</li>
+                                <li>Association for Play Therapy (T5449 / 2021)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
