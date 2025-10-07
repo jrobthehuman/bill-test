@@ -8,7 +8,7 @@
 
     // Configuration
     const config = {
-        threshold: 0.4, // Trigger when 40% visible
+        threshold: 0.8, // Trigger when 80% visible
         rootMargin: '0px'
     };
 

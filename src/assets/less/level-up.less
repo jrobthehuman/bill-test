@@ -1,0 +1,389 @@
+/* Level Up Section Styles */
+
+@media only screen and (min-width: 0px) {
+    .level-up-section {
+        padding: var(--Section-Padding-padding-section-large, 112px) var(--Page-Padding-padding-global, 64px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 80px;
+        align-self: stretch;
+        background-color: var(--white);
+        position: relative;
+        z-index: 1;
+        overflow: hidden;
+        // iOS Safari optimization
+        -webkit-overflow-scrolling: touch;
+
+        .cs-container {
+            max-width: 80rem;
+            margin: 0 auto;
+            width: 100%;
+            text-align: -webkit-center;
+            }
+
+        .cs-content {
+            position: relative;
+            z-index: 2;
+            max-width: 70rem;
+            margin: 0 auto;
+        }
+
+        // Plus background decorations - large and subtle with parallax
+        .cs-plus-group {
+            position: absolute;
+            z-index: 1;
+            opacity: 0.3;
+            will-change: transform;
+            // Removed transition to prevent conflicts with JS transforms on mobile
+            // transition: transform 0.1s ease-out;
+            // iOS Safari optimizations
+            -webkit-transform: translate3d(0, 0, 0);
+            transform: translate3d(0, 0, 0);
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            -webkit-perspective: 1000;
+            perspective: 1000;
+            
+            .cs-plus-bg {
+                position: absolute;
+                // width: 16rem; // Much larger plus shapes
+                // height: 16rem;
+                // Additional iOS optimizations for child elements
+                -webkit-transform: translate3d(0, 0, 0);
+                transform: translate3d(0, 0, 0);
+            }
+            
+            &.cs-plus-left {
+                top: -40%; // Even lower starting position
+                left: -120%;
+            }
+            
+            &.cs-plus-right {
+                top: 60%; // Much lower starting position
+                right: 40%;
+            }
+        }
+        
+
+
+        .topper {
+            text-align: center;
+        }
+
+        .cs-card-group {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            max-width: 35.5rem;
+            margin: 0 auto;
+            padding: 0.5rem 0;
+        }
+
+        .cs-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+            text-align: left;
+        }
+
+        .cs-item-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            max-width: (494/16rem);
+        }
+
+        .cs-icon {
+            width: 3rem;
+            height: 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-left: -2rem;
+
+            img {
+                width: 100%;
+                height: 100%;
+                filter: invert(100%); // Black icons
+            }
+        }
+
+        .cs-h3 {
+            font-family: var(--headerFont);
+            font-size: 1.75rem; // 28px
+            font-weight: 400;
+            line-height: 1.4;
+            margin: 0 0 1rem 0;
+            color: var(--headerColor);
+            letter-spacing: -0.28px;
+        }
+
+        .text {
+            font-size: 1rem; // 16px
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        // Main heading styling with colored text
+        .title {
+            font-size: 3.25rem; // 52px to match Figma
+            line-height: 1.2;
+            letter-spacing: -0.52px;
+            text-align: center;
+            max-width: 48rem;
+            margin-bottom: (80/16rem);
+            position: relative;
+            
+            // Split coloring for the title
+            .cs-color-primary {
+                color: var(--primaryLight); // #4ca4ce
+            }
+            
+            .cs-color-secondary {
+                color: var(--secondaryLight); // #70d78a
+            }
+        }
+
+        // Animated plus decorations next to title
+        .cs-title-plus-group {
+            display: inline-block;
+            position: relative;
+            margin-left: -.75rem;
+            vertical-align: top;
+            width: 2rem;
+            height: 2rem;
+        }
+
+        .cs-plus {
+            position: absolute;
+            opacity: 1;
+            left: 50%;
+            transform-origin: center;
+            
+            &.cs-plus-1 {
+                width: 1.5rem;
+                height: 1.5rem;
+                top: 0;
+                margin-left: -0.75rem; // Half of width to center
+                animation: float-horizontal-1 3s ease-in-out infinite;
+            }
+            
+            &.cs-plus-2 {
+                width: 1.2rem;
+                height: 1.2rem;
+                top: 0.9rem;
+                margin-left: -0.6rem; // Half of width to center
+                animation: float-horizontal-2 3s ease-in-out .55s infinite;
+            }
+            
+            &.cs-plus-3 {
+                width: 1rem;
+                height: 1rem;
+                top: 1.55rem;
+                margin-left: -0.5rem; // Half of width to center
+                animation: float-horizontal-3 3s ease-in-out 1.1s infinite;
+            }
+            
+            &.cs-plus-4 {
+                width: .5rem;
+                height: .5rem;
+                top: 2.25rem;
+                margin-left: -0.25rem; // Half of width to center
+                animation: float-horizontal-4 3s ease-in-out 1.5s infinite;
+            }
+        }
+
+        // Keyframe animations for floating left and right
+        @keyframes float-horizontal-1 {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(10px); }
+        }
+
+        @keyframes float-horizontal-2 {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(9px); }
+        }
+
+        @keyframes float-horizontal-3 {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(8px); }
+        }
+
+        @keyframes float-horizontal-4 {
+            0%, 100% { transform: translateX(0); }
+            50% { transform: translateX(7px); }
+        }
+    }
+}
+
+// Respect user's motion preferences
+@media (prefers-reduced-motion: reduce) {
+    .level-up-section {
+        .cs-plus {
+            animation: none;
+        }
+    }
+}
+
+// Tablet styles
+@media only screen and (min-width: 48rem) {
+    .level-up-section {
+        .cs-card-group {
+            gap: (32/16rem);
+        }
+
+        .cs-item {
+            flex-direction: row;
+            text-align: left;
+            align-items: flex-start;
+
+            .cs-icon {
+                margin-right: 0rem;
+            }
+        }
+
+        .cs-plus-group {
+
+            opacity: 0.5;
+            &.cs-plus-left {
+                top: -55%;
+                left: -43%;
+            }
+            
+            &.cs-plus-right {
+                top: 5%;
+                right: 25%;
+            }
+        }
+
+        // Adjust plus decorations for larger screens
+
+    }
+}
+
+// Desktop styles
+@media only screen and (min-width: 64rem) {
+    .level-up-section {
+
+        .cs-plus-group {
+            opacity: 0.8;
+            &.cs-plus-left {
+                top: -55%;
+                left: -23%;
+            }
+            
+            &.cs-plus-right {
+                top: 5%;
+                right: 25%;
+            }
+        }
+    }
+}
+
+// Dark mode styles
+@media only screen and (min-width: 0rem) {
+    body.dark-mode {
+        .level-up-section {
+            background: var(--neutralDarkest); // #090007
+
+            .cs-icon {
+
+                img {
+                    filter: brightness(0) saturate(100%) invert(100%);
+                }
+            }
+
+            .cs-h3 {
+                color: var(--white);
+            }
+
+            .title {
+                .cs-color-primary {
+                    color: var(--primaryLight); // Keep the blue
+                }
+                
+                .cs-color-secondary {
+                    color: var(--secondaryLight); // Keep the green
+                }
+            }
+
+            // Style plus decorations for dark mode
+
+        }
+    }
+}
+
+// iOS-specific optimizations and CSS-based parallax
+@supports (-webkit-touch-callout: none) {
+    .level-up-section {
+        .cs-plus-group {
+            // Force hardware acceleration on iOS
+            -webkit-transform: translate3d(0, 0, 0);
+            transform: translate3d(0, 0, 0);
+            // Improve rendering performance
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            
+            .cs-plus-bg {
+                // Ensure child elements also benefit from hardware acceleration
+                -webkit-transform: translate3d(0, 0, 0);
+                transform: translate3d(0, 0, 0);
+            }
+        }
+        
+        // CSS-based parallax for iOS
+        &.css-parallax-enabled {
+            .cs-plus-group {
+                &.cs-plus-left {
+                    animation: ios-parallax-left 20s ease-in-out infinite;
+                }
+                
+                &.cs-plus-right {
+                    animation: ios-parallax-right 25s ease-in-out infinite;
+                }
+            }
+            
+            &.in-view .cs-plus-group {
+                animation-play-state: running;
+            }
+        }
+    }
+}
+
+// CSS-based parallax animations for iOS
+@keyframes ios-parallax-left {
+    0%, 100% { 
+        transform: translate3d(0, 0, 0); 
+    }
+    50% { 
+        transform: translate3d(0, -30px, 0); 
+    }
+}
+
+@keyframes ios-parallax-right {
+    0%, 100% { 
+        transform: translate3d(0, 0, 0); 
+    }
+    50% { 
+        transform: translate3d(0, 20px, 0); 
+    }
+}
+
+// Alternative approach: Use CSS custom properties for smooth interpolation
+.level-up-section.css-parallax-enabled {
+    .cs-plus-group {
+        animation-play-state: paused;
+        
+        &.cs-plus-left {
+            --parallax-y: 0px;
+            transform: translate3d(0, var(--parallax-y), 0);
+        }
+        
+        &.cs-plus-right {
+            --parallax-y: 0px;
+            transform: translate3d(0, var(--parallax-y), 0);
+        }
+    }
+}

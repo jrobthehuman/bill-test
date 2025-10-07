@@ -1,24 +1,71 @@
 <!-- ============================================ -->
-<!--                     CTA                      -->
+<!--           Contact                      -->
 <!-- ============================================ -->
+<link rel="stylesheet" href="/assets/css/contact.css">
 
-<section id="cta">
+<section id="contact">
     <div class="cs-container">
-        <div class="cs-content">
-            <h2 class="title">Let's Connect</h2>
-            <p class="text">
-                If you’re wondering whether therapy might help, you’re in the right place.
-            </p>
-            <p class="text">
-                I offer a free 15-minute consultation to learn about your concerns and discuss what support could look like.
-            </p>
-            <div class="actions">
-                <a href="/contact/" class="cs-button-solid">Schedule Your Free Consultation</a>
-                <a href="/about/" class="cs-button-link">
-                    Learn More about Dr. Ellison
-                     <img src="/assets/svgs/chevron.svg" aria-hidden="true" class="button-image" />
-               </a>
+        <div class="cs-content-wrapper">
+            <div class="cs-content">
+                <div class="cs-section-title">
+                    <h2 class="title">Contact Me</h2>
+                    <p class="text">
+                        If it sounds like we might be a fit or if you have any questions, let's talk. Schedule a meeting on my calendar below or send me a message using the form and I'll respond as soon as possible.
+                    </p>
+                </div>
+                <div class="cs-contact-info">
+                    <div class="cs-contact-row">
+                        <img src="/assets/svgs/profile.svg" aria-hidden="true" class="cs-icon" />
+                        <div class="cs-contact-text">
+                            <span class="cs-contact-label">Bill Deggs, LPC-S</span>
+                            <span class="cs-contact-detail">License #TX 82235</span>
+                        </div>
+                    </div>
+                    <div class="cs-contact-row">
+                        <img src="/assets/svgs/location.svg" aria-hidden="true" class="cs-icon" />
+                        <div class="cs-contact-text">
+                            <span class="cs-contact-label">Office Location</span>
+                            <span class="cs-contact-detail">3821 Juniper Trace, Suite 102 Bee Cave, TX 78738<br>(Near Gold's Gym at the Galleria)</span>
+                        </div>
+                    </div>
+                    <div class="cs-contact-row">
+                        <img src="/assets/svgs/map.svg" aria-hidden="true" class="cs-icon" />
+                        <div class="cs-contact-text">
+                            <span class="cs-contact-label">Serving</span>
+                            <span class="cs-contact-detail">LPC Associates throughout Texas</span>
+                        </div>
+                    </div>
+                </div>
             </div>
+            <div class="cs-form-wrapper">
+                <form
+                    id="cs-form-265"
+                    action="https://formspree.io/f/mwprnowz"
+                    method="POST"
+                >
+                    <label>
+                        Name
+                        <input type="text" name="name" required>
+                    </label>
+                    <label>
+                        Email
+                        <input type="email" name="email" required>
+                    </label>
+                    <label>
+                        Phone (optional)
+                        <input type="tel" name="phone">
+                    </label>
+                    <label class="cs-label-message">
+                        Message
+                        <textarea name="message" placeholder="Brief message about your supervision needs." required></textarea>
+                    </label>
+                    <button class="cs-button-solid" type="submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="cs-calendar-wrapper">
+            <iframe src="https://calendar.google.com/calendar/appointments/schedules/AcZssZ0IZvaW63T0reFQBGGq3WIdWOPpapuXmAlxTMCP2aJsaGWVC5ohlF0nUwvx8-vGJOnQz8RaAzCW?gv=true" style="border: 0" class="calendar-iframe"  frameborder="0"></iframe>
         </div>
     </div>
 </section>
