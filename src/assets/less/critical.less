@@ -10,12 +10,9 @@
         align-items: center;
         justify-content: center;
         width: 100%;
-        /* 500px - 700px - increased to account for navbar */
         min-height: clamp(31.25rem, 80vw, 43.75rem);
-        /* Added top padding to push content below navbar */
         padding: 8rem 1rem 4rem 1rem;
         overflow: hidden;
-        /* Isolation creates a new stacking context to contain the fixed background */
         isolation: isolate;
 
         .hero-background-wrapper {
@@ -23,7 +20,6 @@
             inset: 0;
             pointer-events: none;
             overflow: hidden;
-            /* This clips the fixed background to the hero section bounds */
             z-index: -2;
         }
 
@@ -41,8 +37,7 @@
                 width: 100vw;
                 max-width: none;
                 object-fit: cover;
-                object-position: center center;
-                /* Clip the image to only show within the hero section */
+                object-position: center;
                 clip-path: inset(0);
                 z-index: -2;
             }
@@ -77,13 +72,18 @@
             text-align: center;
         }
 
+        .hero-subtitle,
+        .hero-title,
+        .hero-description {
+            margin: 0;
+            color: #ffffff;
+        }
+
         .hero-subtitle {
             font-family: 'Nunito Sans', sans-serif;
             font-size: (24/16rem);
             font-weight: 400;
             line-height: 1.5;
-            color: #ffffff;
-            margin: 0;
         }
 
         .hero-title {
@@ -92,8 +92,6 @@
             font-weight: 400;
             line-height: 1.2;
             letter-spacing: -0.01em;
-            color: #ffffff;
-            margin: 0;
         }
 
         .hero-description {
@@ -101,8 +99,6 @@
             font-size: clamp(1rem, 2vw, 1.5rem);
             font-weight: 400;
             line-height: 1.5;
-            color: #ffffff;
-            margin: 0;
             max-width: (694/16rem);
         }
     }
@@ -111,7 +107,6 @@
 /* Tablet - 768px */
 @media only screen and (min-width: 48rem) {
     #hero {
-        /* 600px - 800px - increased height */
         min-height: clamp(37.5rem, 85vw, 50rem);
         padding: 9rem 4rem 5rem 4rem;
 
@@ -128,7 +123,6 @@
 /* Desktop - 1024px */
 @media only screen and (min-width: 64rem) {
     #hero {
-        /* 700px - 900px - increased for better proportions */
         min-height: clamp(43.75rem, 60vh, 56.25rem);
         padding: 10rem 4rem 6rem 4rem;
 
@@ -156,6 +150,246 @@
         #hero {
             .hero-overlay {
                 background-color: rgba(0, 0, 0, 0.7);
+            }
+        }
+    }
+}
+
+/*-- -------------------------- -->
+<---       Welcome Section      -->
+<--- -------------------------- -*/
+
+/* Mobile - 360px */
+@media only screen and (min-width: 0rem) {
+    #about-bill {
+        padding: var(--Section-Padding-padding-section-large, 112px) var(--Page-Padding-padding-global, 64px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        background: var(--white);
+        
+        // Optimized background effects
+        &::before,
+        &::after {
+            content: '';
+            position: absolute;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        // Parallax stars background
+        &::before {
+            top: -50%;
+            left: 0;
+            width: 100%;
+            height: 200%;
+            background: url('/assets/images/stars-wide.png') repeat center;
+            filter: invert(1);
+            transform: translateY(var(--parallax-offset, 0px));
+            will-change: transform;
+        }
+
+        // Gradient fade overlay
+        &::after {
+            inset: 0;
+            background: linear-gradient(transparent 0%, var(--white) 100%);
+        }
+        
+        .welcome-wrapper {
+            width: 100%;
+            max-width: var(--Container-container-large, 1280px);
+            display: flex;
+            flex-direction: column;
+            gap: (80/16rem);
+            position: relative;
+            z-index: 1;
+        }
+
+        .welcome-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(3rem, 6vw, 5rem);
+        }
+
+        .welcome-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: (32/16rem);
+
+            .topper {
+                font-weight: 600;
+            }
+
+            .title {
+                font-size: clamp(2.5rem, 5vw, 3.25rem);
+                letter-spacing: -0.01em;
+                margin: 0;
+            }
+
+            .text {
+                font-size: var(--bodyFontSize);
+                margin: 0;
+            }
+        }
+
+        .welcome-image-group {
+            width: 100%;
+            max-width: (600/16rem);
+            aspect-ratio: 600 / 640;
+        }
+
+        .welcome-picture {
+            width: 100%;
+            height: 100%;
+            border-radius: var(--Radius-Large, 8px);
+            overflow: hidden;
+            position: relative;
+            display: block;
+            
+            img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        // Experience Section
+        .experience-container {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: (48/16rem);
+        }
+
+        .experience-title {
+            font-size: clamp(2rem, 4vw, 2.75rem);
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+
+        .experience-content {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: (32/16rem);
+        }
+
+        .experience-column {
+            display: flex;
+            flex-direction: column;
+            gap: (16/16rem);
+        }
+
+        .experience-subtitle {
+            font-family: var(--headerFont);
+            font-size: clamp(1.25rem, 2vw, 1.375rem);
+            font-weight: 400;
+            line-height: 1.4;
+            letter-spacing: -0.01em;
+            margin: 0;
+        }
+
+        .experience-list {
+            padding-left: (24/16rem);
+            margin: 0;
+            list-style-type: disc;
+
+            li {
+                margin-bottom: (8/16rem);
+                
+                &:last-child {
+                    margin-bottom: 0;
+                }
+            }
+        }
+    }
+}
+
+/* Desktop - 1024px */
+@media only screen and (min-width: 64rem) {
+    #about-bill {
+        .welcome-container {
+            flex-direction: row;
+            align-items: center;
+            gap: (80/16rem);
+        }
+
+        .welcome-image-group,
+        .welcome-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .experience-container {
+            flex-direction: row;
+            gap: (80/16rem);
+        }
+
+        .experience-heading,
+        .experience-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .experience-content {
+            flex-direction: row;
+            gap: (24/16rem);
+            padding: (8/16rem) 0;
+        }
+
+        .experience-column {
+            flex: 1;
+            min-width: 0;
+        }
+    }
+}
+
+/* Dark Mode */
+@media only screen and (min-width: 0rem) {
+    body.dark-mode {
+        #hero {
+            .hero-overlay {
+                background-color: rgba(0, 0, 0, 0.7);
+            }
+        }
+
+        #about-bill {
+            background: var(--neutralDarkest);
+
+            &::before {
+                filter: none;
+            }
+
+            &::after {
+                background: linear-gradient(transparent 0%, rgba(0, 0, 0, 0.75) 100%);
+            }
+
+            .welcome-content {
+                .topper,
+                .text {
+                    color: var(--bodyTextColorWhite);
+                }
+
+                .title {
+                    color: var(--primaryLight);
+                }
+            }
+
+            .experience-title {
+                color: var(--primaryLight);
+            }
+
+            .experience-subtitle,
+            .experience-list {
+                color: var(--bodyTextColorWhite);
             }
         }
     }
