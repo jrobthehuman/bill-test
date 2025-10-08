@@ -100,3 +100,14 @@ document.addEventListener("keydown", (event) => {
         toggleMenu();
     }
 });
+
+// Close mobile menu when navigation links are clicked
+const navLinks = document.querySelectorAll(".cs-li-link");
+navLinks.forEach(link => {
+    link.addEventListener("click", () => {
+        // Only close menu if it's currently open
+        if (hamburgerMenu.classList.contains("cs-active")) {
+            toggleMenu();
+        }
+    });
+});
