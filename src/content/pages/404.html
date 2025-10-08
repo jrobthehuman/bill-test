@@ -1,0 +1,22 @@
+---
+title: Oops! Page Not Found
+permalink: 404.html
+---
+{% extends "layouts/base.html" %} {% block head %}
+<link rel="stylesheet" href="/assets/css/404.css" />
+{% endblock %} {% block body %}
+
+<!-- ============================================ -->
+<!--                     Content                  -->
+<!-- ============================================ -->
+<section id="not-found">
+	<div class="cs-container">
+		<div class="cs-content">
+			<h1 class="title">{{ title }}</h1>
+			<p class="text">
+				Hmm, it looks like this page does not exist. <a href="/">Return to the home page</a>
+			</p>
+		</div>
+	</div>
+</section>
+{% endblock %}

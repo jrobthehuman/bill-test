@@ -1,74 +1,316 @@
 ---
-title: "About | Code Stitch Web Designs"
-description: "Meta description for the page"
-permalink: "/good-faith-estimate/"
+title: "Terms of Service | Bill Deggs, LPC-S"
+description: "Terms of Service for the website operated by Bill Deggs, LPC-S"
+permalink: "/terms-of-service/"
 ---
 
-{% extends "layouts/base.html" %}
+{% extends "layouts/base.html" %} {% block head %}
+<link rel="stylesheet" href="/assets/css/tos.css" />
+{% endblock %} {% block body %}
 
-{% block head %}
-    <link rel="preload" as="image" href="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 600 }) | avif %}"/>
-    <link rel="preload" as="image" href="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 482, height: 536 }) | avif %}"/>
-    <link rel="stylesheet" href="/assets/css/gfe.css"/>
-{% endblock %}
+<!-- ============================================ -->
+<!--                     Content                  -->
+<!-- ============================================ -->
 
-{% block body %}
-
-    <!-- ============================================ -->
-    <!--                   Banner                     -->
-    <!-- ============================================ -->
-
-    <div id="banner-310">
-        <div class="cs-container">
-            <h1 class="title">Good Faith Estimate</h1>
-        </div>
-        <!--Background Image-->
-        <picture class="cs-background">
-            <!--Mobile Image-->
-            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | avif %}" type="image/avif">
-            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | webp %}" type="image/webp">
-            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | jpeg %}" type="image/jpeg">
-            <!--Tablet Image-->
-            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | avif %}" type="image/avif">
-            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | webp %}" type="image/webp">
-            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | jpeg %}" type="image/jpeg">
-            <!--Desktop Image-->
-            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | avif %}" type="image/avif">
-            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | webp %}" type="image/webp">
-            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | jpeg %}" type="image/jpeg">
-            <img src="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | jpeg %}" alt="library" width="1440" height="413" loading="eager" decoding="async">
-        </picture>
+<section id="tos">
+  <div class="cs-container">
+    <div class="cs-content">
+   <h1 class="title">Terms of Service</h1>
+   <p class="text"><strong>Effective Date:</strong>&nbsp; 10/08/2025
+   <br><strong>Last Updated:</strong>&nbsp; 10/08/2025</p>
+   <h2 class="title">Agreement to Terms</h2>
+   <p class="text">
+        By accessing or using this website operated by Bill Deggs, LPC-S ("we,"
+        "our," or "us"), you agree to be bound by these Terms of Service
+        ("Terms"). If you do not agree to these Terms, please do not use this
+        website.
+      </p>
+   <p class="text">
+        These Terms apply to all visitors, users, and others who access or use
+        the website.
+      </p>
+   <h2 class="title">Use of Website</h2>
+      <h3>Permitted Use</h3>
+   <p class="text">
+        This website is provided for informational purposes to licensed mental
+        health professionals and associates seeking clinical supervision
+        services in Texas. You may use this website to:
+      </p>
+      <ul>
+        <li>Learn about supervision services offered by Bill Deggs, LPC-S</li>
+        <li>Contact us regarding supervision inquiries</li>
+        <li>Schedule appointments through the embedded calendar feature</li>
+      </ul>
+      <h3>Prohibited Use</h3>
+   <p class="text">You agree not to:</p>
+      <ul>
+        <li>
+          Use the website for any unlawful purpose or in violation of these
+          Terms
+        </li>
+        <li>
+          Attempt to gain unauthorized access to any portion of the website or
+          any systems or networks connected to the website
+        </li>
+        <li>
+          Use any automated system, including "robots," "spiders," or "offline
+          readers," to access the website
+        </li>
+        <li>Transmit any viruses, malware, or other malicious code</li>
+        <li>
+          Interfere with or disrupt the website or servers or networks connected
+          to the website
+        </li>
+        <li>
+          Impersonate any person or entity or falsely state or misrepresent your
+          affiliation with a person or entity
+        </li>
+        <li>
+          Collect or store personal data about other users without their express
+          permission
+        </li>
+        <li>
+          Use the website in any manner that could disable, overburden, or
+          impair the website
+        </li>
+      </ul>
+   <h2 class="title">No Therapeutic or Supervisory Relationship</h2>
+   <p class="text">
+        <strong>IMPORTANT:</strong>&nbsp;Use of this website does not create a
+        therapeutic relationship, supervisory relationship, or any professional
+        relationship between you and Bill Deggs, LPC-S.
+      </p>
+      <ul>
+        <li>Information on this website is for informational purposes only</li>
+        <li>
+          No content on this website constitutes professional advice,
+          supervision, or therapy
+        </li>
+        <li>
+          A formal supervisory relationship is established only through a
+          written supervision agreement
+        </li>
+        <li>
+          Do not submit confidential client information or clinical emergencies
+          through the contact form
+        </li>
+      </ul>
+   <p class="text">
+        If you are experiencing a mental health emergency, please contact 911 or
+        the National Suicide Prevention Lifeline at 988.
+      </p>
+   <h2 class="title">Professional Licensing Information</h2>
+   <p class="text">
+        Bill Deggs, LPC-S is a Licensed Professional Counselor-Supervisor
+        licensed to practice in the State of Texas. The supervision services
+        offered through this website are limited to individuals practicing or
+        seeking to practice within Texas and are subject to all applicable Texas
+        State Board of Examiners of Professional Counselors rules and
+        regulations.
+      </p>
+   <p class="text">
+        License information can be verified through the Texas State Board of
+        Examiners of Professional Counselors.
+      </p>
+   <h2 class="title">Intellectual Property Rights</h2>
+      <h3>Ownership</h3>
+   <p class="text">
+        All content on this website, including but not limited to text,
+        graphics, logos, images, audio clips, video clips, data compilations,
+        and software, is the property of Bill Deggs, LPC-S or its content
+        suppliers and is protected by United States and international copyright
+        laws.
+      </p>
+      <h3>Limited License</h3>
+   <p class="text">
+        You are granted a limited, non-exclusive, non-transferable license to
+        access and use this website for personal, non-commercial purposes. This
+        license does not include:
+      </p>
+      <ul>
+        <li>Any resale or commercial use of the website or its contents</li>
+        <li>
+          Any collection or use of any product listings, descriptions, or prices
+        </li>
+        <li>Any derivative use of the website or its contents</li>
+        <li>
+          Any downloading or copying of account information for the benefit of
+          another party
+        </li>
+        <li>
+          Any use of data mining, robots, or similar data gathering and
+          extraction tools
+        </li>
+      </ul>
+   <h2 class="title">Third-Party Services and Links</h2>
+   <p class="text">
+        This website integrates third-party services, including but not limited
+        to:
+      </p>
+      <ul>
+        <li>Formspree (contact form management)</li>
+        <li>Google Calendar (appointment scheduling)</li>
+        <li>Cloudflare (web hosting)</li>
+      </ul>
+   <p class="text">
+        We are not responsible for the content, privacy policies, or practices
+        of any third-party websites or services. The inclusion of any link does
+        not imply endorsement by Bill Deggs, LPC-S. We encourage you to review
+        the terms and privacy policies of any third-party services you access
+        through this website.
+      </p>
+   <h2 class="title">Disclaimer of Warranties</h2>
+   <p class="text">
+        THIS WEBSITE IS PROVIDED ON AN "AS IS" AND "AS AVAILABLE" BASIS WITHOUT
+        WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT
+        LIMITED TO IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+        PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
+      </p>
+   <p class="text">We do not warrant that:</p>
+      <ul>
+        <li>
+          The website will be uninterrupted, timely, secure, or error-free
+        </li>
+        <li>
+          The results obtained from the use of the website will be accurate or
+          reliable
+        </li>
+        <li>
+          The quality of any products, services, information, or other material
+          obtained through the website will meet your expectations
+        </li>
+        <li>Any errors in the website will be corrected</li>
+      </ul>
+   <p class="text">
+        Your use of the website is at your sole risk. No advice or information,
+        whether oral or written, obtained by you from us or through the website
+        shall create any warranty not expressly stated in these Terms.
+      </p>
+   <h2 class="title">Limitation of Liability</h2>
+   <p class="text">
+        TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, BILL DEGGS, LPC-S
+        SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL,
+        CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES,
+        WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE,
+        GOODWILL, OR OTHER INTANGIBLE LOSSES, RESULTING FROM:
+      </p>
+      <ul>
+        <li>
+          Your access to or use of or inability to access or use the website
+        </li>
+        <li>Any conduct or content of any third party on the website</li>
+        <li>Any content obtained from the website</li>
+        <li>
+          Unauthorized access, use, or alteration of your transmissions or
+          content
+        </li>
+      </ul>
+   <p class="text">
+        Some jurisdictions do not allow the exclusion of certain warranties or
+        the limitation or exclusion of liability for incidental or consequential
+        damages. Accordingly, some of the limitations above may not apply to
+        you.
+      </p>
+   <h2 class="title">Indemnification</h2>
+   <p class="text">
+        You agree to defend, indemnify, and hold harmless Bill Deggs, LPC-S, and
+        our affiliates, licensors, and service providers, and our and their
+        respective officers, directors, employees, contractors, agents,
+        licensors, suppliers, successors, and assigns from and against any
+        claims, liabilities, damages, judgments, awards, losses, costs,
+        expenses, or fees (including reasonable attorneys' fees) arising out of
+        or relating to:
+      </p>
+      <ul>
+        <li>Your violation of these Terms</li>
+        <li>Your use of the website</li>
+        <li>Your violation of any rights of another party</li>
+        <li>Your violation of any applicable laws or regulations</li>
+      </ul>
+   <h2 class="title">Termination</h2>
+   <p class="text">
+        We reserve the right, in our sole discretion, to terminate or suspend
+        your access to all or part of the website at any time, with or without
+        notice, for any reason, including without limitation if you breach these
+        Terms.
+      </p>
+   <p class="text">
+        Upon termination, your right to use the website will immediately cease.
+        All provisions of these Terms which by their nature should survive
+        termination shall survive, including without limitation ownership
+        provisions, warranty disclaimers, indemnity, and limitations of
+        liability.
+      </p>
+   <h2 class="title">Governing Law and Jurisdiction</h2>
+   <p class="text">
+        These Terms shall be governed by and construed in accordance with the
+        laws of the State of Texas, without regard to its conflict of law
+        provisions.
+      </p>
+   <p class="text">
+        You agree that any legal action or proceeding arising out of or relating
+        to these Terms or your use of the website shall be brought exclusively
+        in the federal or state courts located in Travis County, Texas. You consent
+        to the personal jurisdiction of such courts and waive any objection to
+        venue in such courts.
+      </p>
+   <h2 class="title">Dispute Resolution</h2>
+   <p class="text">
+        Any dispute arising from these Terms or your use of the website will
+        first be attempted to be resolved through good faith negotiation. If the
+        dispute cannot be resolved through negotiation within thirty (30) days,
+        either party may pursue legal remedies in accordance with the Governing
+        Law and Jurisdiction clause above.
+      </p>
+   <h2 class="title">Changes to Terms</h2>
+   <p class="text">
+        We reserve the right to modify or replace these Terms at any time at our
+        sole discretion. If we make material changes to these Terms, we will
+        provide notice by posting the updated Terms on this page and updating
+        the "Last Updated" date.
+      </p>
+   <p class="text">
+        Your continued use of the website following the posting of changes
+        constitutes your acceptance of such changes. We encourage you to review
+        these Terms periodically.
+      </p>
+   <h2 class="title">Severability</h2>
+   <p class="text">
+        If any provision of these Terms is held to be invalid, illegal, or
+        unenforceable, the validity, legality, and enforceability of the
+        remaining provisions shall not in any way be affected or impaired, and
+        such provision shall be reformed to the minimum extent necessary to make
+        it valid, legal, and enforceable.
+      </p>
+   <h2 class="title">Entire Agreement</h2>
+   <p class="text">
+        These Terms, together with our Privacy Policy, constitute the entire
+        agreement between you and Bill Deggs, LPC-S regarding the use of this
+        website and supersede all prior and contemporaneous understandings,
+        agreements, representations, and warranties, both written and oral,
+        regarding the website.
+      </p>
+   <h2 class="title">Waiver</h2>
+   <p class="text">
+        No waiver by Bill Deggs, LPC-S of any term or condition set forth in
+        these Terms shall be deemed a further or continuing waiver of such term
+        or condition or a waiver of any other term or condition, and any failure
+        to assert a right or provision under these Terms shall not constitute a
+        waiver of such right or provision.
+      </p>
+   <h2 class="title">Contact Information</h2>
+   <p class="text">
+        If you have any questions about these Terms of Service, please contact
+        us using the form below.
+      </p>
+   <p class="text">
+        <em
+          >By using this website, you acknowledge that you have read,
+          understood, and agree to be bound by these Terms of Service.</em
+        >
+      </p>
     </div>
+  </div>
+</section>
 
-    <!-- ============================================ -->
-    <!--                     Content                  -->
-    <!-- ============================================ -->
-
-    <section id="gfe">
-        <div class="cs-container">
-            <div class="cs-content">
-                <p class="text">
-                    You have the right to receive a “Good Faith Estimate” explaining how much your medical and mental health care will cost. 
-                </p>
-                <p class="text">
-                    Under the law, health care providers need to give patients who don’t have insurance or who are not using insurance an estimate of the expected charges for medical services, including psychotherapy services.  
-                </p>
-                <p class="text">
-                    You have the right to receive a Good Faith Estimate for the total expected cost of any non-emergency healthcare services, including psychotherapy services. 
-                </p>
-                <p class="text">
-                    You can ask your health care provider, and any other provider you choose, for a Good Faith Estimate before you schedule a service.                   
-                </p>
-                <p class="text">
-                    If you receive a bill that is at least $400 more than your Good Faith Estimate, you can dispute the bill. Make sure to save a copy or picture of your Good Faith Estimate.             
-                </p>
-                <p class="text">
-                    For questions or more information about your right to a Good Faith Estimate, visit <a href="https://www.cms.gov/nosurprises">www.cms.gov/nosurprises</a> or call <a href="tel:8009853059">(800) 985-3059</a>.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    {% include 'sections/cta.html' %}
-
-{% endblock %}
+{% include 'sections/cta.html' %} {% endblock %}

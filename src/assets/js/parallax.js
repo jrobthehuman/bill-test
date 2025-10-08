@@ -3,7 +3,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', function() {
-    const welcomeSection = document.querySelector('#welcome');
+    const welcomeSection = document.querySelector('#about-bill');
     
     if (!welcomeSection) return;
     

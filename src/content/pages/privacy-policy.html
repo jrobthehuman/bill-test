@@ -1,82 +1,236 @@
 ---
-title: "About | Code Stitch Web Designs"
-description: "Meta description for the page"
+title: "Privacy Policy | Bill Deggs, LPC-S"
+description: "Privacy Policy for the website operated by Bill Deggs, LPC-S"
 permalink: "/privacy-policy/"
 ---
 
-{% extends "layouts/base.html" %}
+{% extends "layouts/base.html" %} {% block head %}
+<link rel="stylesheet" href="/assets/css/privacy-policy.css" />
+{% endblock %} {% block body %}
 
-{% block head %}
-    <link rel="preload" as="image" href="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 600 }) | avif %}"/>
-    <link rel="preload" as="image" href="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 482, height: 536 }) | avif %}"/>
-    <link rel="stylesheet" href="/assets/css/privacy-policy.css"/>
-{% endblock %}
+<!-- ============================================ -->
+<!--                     Content                  -->
+<!-- ============================================ -->
 
-{% block body %}
+<section id="privacy-policy">
+  <div class="cs-container">
+    <div class="cs-content">
+      <h1 class="title">Privacy Policy</h1>
+      <p class="text">Effective Date:&nbsp;10/08/2025<br>
+      Last Updated:&nbsp;10/08/2025</p>
 
-    <!-- ============================================ -->
-    <!--                   Banner                     -->
-    <!-- ============================================ -->
-
-    <div id="banner-310">
-        <div class="cs-container">
-            <h1 class="title">Privacy Policy</h1>
-            <p class="text">Your privacy is important to us. This policy explains what information we collect and how we use it.</p>
-        </div>
-        <!--Background Image-->
-        <picture class="cs-background">
-            <!--Mobile Image-->
-            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | avif %}" type="image/avif">
-            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | webp %}" type="image/webp">
-            <source media="(max-width: 600px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 640, height: 183 }) | jpeg %}" type="image/jpeg">
-            <!--Tablet Image-->
-            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | avif %}" type="image/avif">
-            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | webp %}" type="image/webp">
-            <source media="(max-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2048, height: 586 }) | jpeg %}" type="image/jpeg">
-            <!--Desktop Image-->
-            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | avif %}" type="image/avif">
-            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | webp %}" type="image/webp">
-            <source media="(min-width: 1024px)" srcset="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | jpeg %}" type="image/jpeg">
-            <img src="{% getUrl "/assets/svgs/inner-wave.svg" | resize({ width: 2500, height: 715 }) | jpeg %}" alt="library" width="1440" height="413" loading="eager" decoding="async">
-        </picture>
+   <h2 class="title">Introduction</h2>
+      <p class="text">
+        Bill Deggs, LPC-S ("we," "our," or "us") operates this website to
+        provide information about clinical supervision services for mental
+        health professionals in Texas. We are committed to protecting your
+        privacy and being transparent about how we collect and use your
+        information.
+      </p>
+      <p class="text">
+        This Privacy Policy explains what information we collect through this
+        website, how we use it, and your rights regarding your personal
+        information.
+      </p>
+   
+   <h2 class="title">Information We Collect</h2>
+      <h3>Information You Provide</h3>
+      <p class="text">
+        We collect information that you voluntarily provide to us through our
+        contact form, including:
+      </p>
+      <ul>
+        <li>Your name</li>
+        <li>Your email address</li>
+        <li>Your phone number (optional)</li>
+        <li>The message or inquiry you submit</li>
+      </ul>
+      <p class="text">
+        We collect this information only when you choose to submit the contact
+        form.
+      </p>
+   
+      <h3>Information Collected Automatically</h3>
+      <p class="text">
+        Our website hosting provider, Cloudflare, may automatically collect
+        certain technical information when you visit our site, such as:
+      </p>
+      <ul>
+        <li>Your IP address</li>
+        <li>Browser type and version</li>
+        <li>Device information</li>
+        <li>Pages visited and time spent on pages</li>
+        <li>Referring website</li>
+      </ul>
+      <p class="text">
+        This information is collected through standard server logs and is used
+        for website security, performance optimization, and technical
+        maintenance.
+      </p>
+   
+   <h2 class="title">Third-Party Services</h2>
+      <h3>Formspree</h3>
+      <p class="text">
+        Our contact form is powered by Formspree, a third-party form management
+        service. When you submit the contact form:
+      </p>
+      <ul>
+        <li>Your form data is transmitted to Formspree's servers</li>
+        <li>
+          Formspree stores your submission for 30 days, after which it is
+          automatically deleted
+        </li>
+        <li>
+          Formspree sends a copy of your submission to our business email
+          address
+        </li>
+      </ul>
+      <p class="text">
+        Formspree's use of your information is governed by their privacy policy,
+        available at:&nbsp;<a
+          href="https://formspree.io/legal/privacy-policy"
+          target="_blank"
+          >https://formspree.io/legal/privacy-policy</a
+        >
+      </p>
+      <h3>Google Calendar</h3>
+      <p class="text">
+        We embed a Google Calendar scheduling widget on our website to allow you
+        to view availability and schedule appointments. When you interact with
+        this calendar:
+      </p>
+      <ul>
+        <li>
+          You are interacting directly with Google's services through an iframe
+        </li>
+        <li>
+          Google may collect information according to their privacy policy
+        </li>
+        <li>
+          We do not receive information about your calendar interactions unless
+          you complete a booking
+        </li>
+      </ul>
+      <p class="text">
+        Google's privacy policy is available at:&nbsp;<a
+          href="https://policies.google.com/privacy"
+          target="_blank"
+          >https://policies.google.com/privacy</a
+        >
+      </p>
+      <h3>Cloudflare</h3>
+      <p class="text">
+        Our website is hosted on Cloudflare's infrastructure. Cloudflare may
+        collect and process technical information as described in their privacy
+        policy, available at:&nbsp;<a
+          href="https://www.cloudflare.com/privacypolicy/"
+          target="_blank"
+          >https://www.cloudflare.com/privacypolicy/</a
+        >
+      </p>
+   <h2 class="title">How We Use Your Information</h2>
+      <p class="text">We use the information collected through the contact form to:</p>
+      <ul>
+        <li>Respond to your inquiries about supervision services</li>
+        <li>Communicate with you about scheduling and services</li>
+        <li>Maintain records of prospective and current supervisees</li>
+      </ul>
+      <p class="text">We use technical information collected automatically to:</p>
+      <ul>
+        <li>Ensure the security and proper functioning of our website</li>
+        <li>Improve website performance and user experience</li>
+        <li>Prevent fraudulent or malicious activity</li>
+      </ul>
+   <h2 class="title">Data Retention</h2>
+      <ul>
+        <li>
+          Contact form submissions:&nbsp;Stored by Formspree for 30 days, then
+          automatically deleted
+        </li>
+        <li>
+          Email records:&nbsp;Copies sent to our business email are retained
+          according to our professional record-keeping practices
+        </li>
+        <li>
+          Server logs:&nbsp;Retained by Cloudflare according to their data
+          retention policies
+        </li>
+      </ul>
+   <h2 class="title">Cookies and Tracking</h2>
+      <p class="text">
+        This website does not use tracking cookies or analytics cookies. Any
+        cookies that may be set are strictly necessary for the technical
+        operation of the website or are set by third-party services (Google
+        Calendar, Formspree) when you interact with those features.
+      </p>
+   
+   <h2 class="title">Data Security</h2>
+      <p class="text">
+        We take reasonable measures to protect your information from
+        unauthorized access, alteration, or destruction. However, no method of
+        transmission over the internet or electronic storage is 100% secure.
+        While we strive to protect your personal information, we cannot
+        guarantee absolute security.
+      </p>
+      <p class="text">
+        When submitting sensitive information, please note that our contact form
+        is not a secure method for transmitting confidential or clinical
+        information. Please do not include sensitive personal details in your
+        initial contact form submission.
+      </p>
+   
+   <h2 class="title">Your Rights</h2>
+      <p class="text">
+        Depending on your location, you may have certain rights regarding your
+        personal information, including:
+      </p>
+      <ul>
+        <li>The right to access the personal information we hold about you</li>
+        <li>The right to request correction of inaccurate information</li>
+        <li>The right to request deletion of your information</li>
+        <li>The right to withdraw consent for data processing</li>
+      </ul>
+      <p class="text">
+        To exercise these rights, please contact us using the information
+        provided below.
+      </p>
+   
+   <h2 class="title">California Privacy Rights</h2>
+      <p class="text">
+        If you are a California resident, you have specific rights under the
+        California Consumer Privacy Act (CCPA), including the right to know what
+        personal information we collect, the right to delete your information,
+        and the right to opt-out of the sale of your information. We do not sell
+        personal information.
+      </p>
+   
+   <h2 class="title">Children's Privacy</h2>
+      <p class="text">
+        This website is not intended for individuals under the age of 18, and we
+        do not knowingly collect personal information from children.
+      </p>
+   
+   <h2 class="title">Changes to This Privacy Policy</h2>
+      <p class="text">
+        We may update this Privacy Policy from time to time. Any changes will be
+        posted on this page with an updated "Last Updated" date. We encourage
+        you to review this Privacy Policy periodically.
+      </p>
+   
+   <h2 class="title">Contact Information</h2>
+      <p class="text">
+        If you have any questions about this Privacy Policy or our privacy
+        practices, please contact us using the form below.
+      </p>
+      <p class="text">
+        <em
+          >This privacy policy is effective as of the date listed above and
+          applies to all information collected through this website.</em
+        >
+      </p>
+   
     </div>
+  </div>
+</section>
 
-    <!-- ============================================ -->
-    <!--                     Content                  -->
-    <!-- ============================================ -->
-
-    <section id="privacy-policy">
-        <div class="cs-container">
-            <div class="cs-content">
-                <h2 class="title">Information We Collect</h2>
-                <p class="text">
-                    We do not use cookies or collect any personal information when you browse our website.
-                </p>
-                <p class="text">
-                    If you choose to contact us through our website’s contact form, we will receive the following information:
-                </p>
-                <ul>
-                    <li>Your name</li>
-                    <li>Your email address</li>
-                    <li>The contents of your message</li>
-                </ul>
-                <br>
-                <h2 class="title">How We Use Your Information</h2>
-                <p class="text">
-                    We only use the information you provide to read and respond to your message and offer appropriate services if requested. We do not share your information with anyone outside our practice.
-                </p>
-                <h2 class="title">Data Security and Retention</h2>
-                <p class="text">
-                    Your message and contact details are handled with care. We store form submissions for no longer than 30 days, after which they are deleted.
-                </p>
-                <h2 class="title">Contact</h2>
-                <p class="text">
-                    If you have any questions about this policy or how your information is handled, please <a href="/contact/">contact me directly</a>.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    {% include 'sections/cta.html' %}
-
-{% endblock %}
+{% include 'sections/cta.html' %} {% endblock %}

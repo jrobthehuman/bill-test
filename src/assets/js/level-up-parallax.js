@@ -1,147 +1,84 @@
 /**
  * Level Up Section Parallax Effect
  * Creates scroll-based parallax movement for the background plus decorations
- * iOS Safari compatible version using CSS-based approach
  */
 
 (function() {
     'use strict';
 
+    // Parallax configuration
+    const PARALLAX_SPEED = 3; // Reduced speed for more controlled movement
+    const THROTTLE_DELAY = 16; // ~60fps throttling
+
+    let ticking = false;
     let plusGroups = [];
-    let isIOS = false;
-    let observer = null;
-
-    // Detect iOS devices
-    function detectIOS() {
-        return /iPad|iPhone|iPod/.test(navigator.userAgent) || 
-               (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ||
-               /iPhone|iPad|iPod|iOS/.test(navigator.userAgent);
-    }
-
-    // Check if device has limited parallax support
-    function hasLimitedParallaxSupport() {
-        return isIOS || /Android/.test(navigator.userAgent);
-    }
 
     // Initialize parallax effect
     function initParallax() {
-        isIOS = detectIOS();
-        
         // Find all plus group elements
         plusGroups = document.querySelectorAll('.cs-plus-group');
         
         if (plusGroups.length === 0) {
-            console.log('No .cs-plus-group elements found');
-            return;
+            return; // No elements found, exit
         }
-
-        console.log(`Found ${plusGroups.length} plus groups, iOS: ${isIOS}`);
-
-        // For iOS and other limited devices, use a simpler CSS-based approach
-        if (hasLimitedParallaxSupport()) {
-            initCSSParallax();
-        } else {
-            initJSParallax();
-        }
-    }
-
-    // CSS-based parallax for iOS and limited devices
-    function initCSSParallax() {
-        const section = document.querySelector('.level-up-section');
-        if (!section) return;
-
-        // Add a special class to enable CSS transforms
-        section.classList.add('css-parallax-enabled');
-        
-        // Use Intersection Observer to trigger animations when section is visible
-        if ('IntersectionObserver' in window) {
-            observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('in-view');
-                    }
-                });
-            }, {
-                threshold: 0.1,
-                rootMargin: '50px'
-            });
-
-            observer.observe(section);
-        }
-
-        // Set initial position
-        plusGroups.forEach((group, index) => {
-            group.style.transform = 'translate3d(0, 0, 0)';
-            group.style.transition = 'none';
-            // Add a slight delay for each group
-            group.style.animationDelay = `${index * 0.2}s`;
-        });
-    }
-
-    // JavaScript-based parallax for desktop
-    function initJSParallax() {
-        let ticking = false;
 
         // Set initial position
         plusGroups.forEach(group => {
             group.style.transform = 'translate3d(0, 0, 0)';
         });
 
-        // Throttled scroll handler
-        function throttledScrollHandler() {
-            if (!ticking) {
-                requestAnimationFrame(updateParallax);
-                ticking = true;
-            }
-        }
-
-        // Update parallax transforms
-        function updateParallax() {
-            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-            const section = document.querySelector('.level-up-section');
-            
-            if (!section) {
-                ticking = false;
-                return;
-            }
-            
-            const sectionRect = section.getBoundingClientRect();
-            const sectionTop = sectionRect.top + scrollTop;
-            const sectionHeight = section.offsetHeight;
-            const windowHeight = window.innerHeight;
-            
-            const sectionBottom = sectionTop + sectionHeight;
-            const relativeScroll = scrollTop - sectionTop;
-            
-            // Apply parallax when section is in viewport
-            if (scrollTop + windowHeight > sectionTop - 200 && scrollTop < sectionBottom + 200) {
-                plusGroups.forEach((group, index) => {
-                    const speed = index === 0 ? 1.5 : 1.2;
-                    const maxMovement = 150;
-                    const movement = Math.min(Math.max(relativeScroll * speed * -0.08, -maxMovement), maxMovement);
-                    
-                    group.style.transform = `translate3d(0, ${movement}px, 0)`;
-                });
-            }
-            
-            ticking = false;
-        }
-
-        // Bind scroll event
+        // Bind scroll event with throttling
         window.addEventListener('scroll', throttledScrollHandler, { passive: true });
+        
+        // Initial calculation
         updateParallax();
+    }
+
+    // Throttled scroll handler for performance
+    function throttledScrollHandler() {
+        if (!ticking) {
+            requestAnimationFrame(updateParallax);
+            ticking = true;
+        }
+    }
+
+    // Update parallax transforms based on scroll position
+    function updateParallax() {
+        const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+        
+        // Find the level-up section to calculate relative position
+        const section = document.querySelector('.level-up-section');
+        if (!section) return;
+        
+        const sectionTop = section.offsetTop;
+        const sectionHeight = section.offsetHeight;
+        const windowHeight = window.innerHeight;
+        
+        // Calculate how much of the section is in view - extended range
+        const sectionBottom = sectionTop + sectionHeight;
+        const relativeScroll = scrollTop - sectionTop;
+        
+        // Apply parallax when section is approaching, in view, or leaving
+        if (scrollTop + windowHeight > sectionTop - 200 && scrollTop < sectionBottom + 200) {
+            plusGroups.forEach((group, index) => {
+                // Calculate parallax offset relative to section
+                const speed = index === 0 ? PARALLAX_SPEED : PARALLAX_SPEED * 0.8;
+                
+                // Negative movement = shapes move up as you scroll down (classic parallax)
+                const maxMovement = 200; // Increased range for more movement
+                const movement = Math.min(Math.max(relativeScroll * speed * -0.1, -maxMovement), maxMovement);
+                
+                // Apply transform
+                group.style.transform = `translate3d(0, ${movement}px, 0)`;
+            });
+        }
+        
+        ticking = false;
     }
 
     // Respect user's motion preferences
     function shouldEnableParallax() {
         return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    }
-
-    // Clean up function
-    function cleanup() {
-        if (observer) {
-            observer.disconnect();
-        }
     }
 
     // Initialize when DOM is ready
@@ -153,9 +90,6 @@
                 initParallax();
             }
         }
-        
-        // Clean up on page unload
-        window.addEventListener('beforeunload', cleanup);
     }
 
     // Start the script

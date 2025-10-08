@@ -12,8 +12,6 @@
         position: relative;
         z-index: 1;
         overflow: hidden;
-        // iOS Safari optimization
-        -webkit-overflow-scrolling: touch;
 
         .cs-container {
             max-width: 80rem;
@@ -35,23 +33,12 @@
             z-index: 1;
             opacity: 0.3;
             will-change: transform;
-            // Removed transition to prevent conflicts with JS transforms on mobile
-            // transition: transform 0.1s ease-out;
-            // iOS Safari optimizations
-            -webkit-transform: translate3d(0, 0, 0);
-            transform: translate3d(0, 0, 0);
-            -webkit-backface-visibility: hidden;
-            backface-visibility: hidden;
-            -webkit-perspective: 1000;
-            perspective: 1000;
+            transition: transform 0.1s ease-out;
             
             .cs-plus-bg {
                 position: absolute;
                 // width: 16rem; // Much larger plus shapes
                 // height: 16rem;
-                // Additional iOS optimizations for child elements
-                -webkit-transform: translate3d(0, 0, 0);
-                transform: translate3d(0, 0, 0);
             }
             
             &.cs-plus-left {
@@ -128,21 +115,17 @@
 
         // Main heading styling with colored text
         .title {
-            font-size: 3.25rem; // 52px to match Figma
-            line-height: 1.2;
-            letter-spacing: -0.52px;
-            text-align: center;
             max-width: 48rem;
             margin-bottom: (80/16rem);
             position: relative;
             
             // Split coloring for the title
             .cs-color-primary {
-                color: var(--primaryLight); // #4ca4ce
+                color: var(--primary); // #4ca4ce
             }
             
             .cs-color-secondary {
-                color: var(--secondaryLight); // #70d78a
+                color: var(--secondary); // #70d78a
             }
         }
 
@@ -311,79 +294,6 @@
 
             // Style plus decorations for dark mode
 
-        }
-    }
-}
-
-// iOS-specific optimizations and CSS-based parallax
-@supports (-webkit-touch-callout: none) {
-    .level-up-section {
-        .cs-plus-group {
-            // Force hardware acceleration on iOS
-            -webkit-transform: translate3d(0, 0, 0);
-            transform: translate3d(0, 0, 0);
-            // Improve rendering performance
-            -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            
-            .cs-plus-bg {
-                // Ensure child elements also benefit from hardware acceleration
-                -webkit-transform: translate3d(0, 0, 0);
-                transform: translate3d(0, 0, 0);
-            }
-        }
-        
-        // CSS-based parallax for iOS
-        &.css-parallax-enabled {
-            .cs-plus-group {
-                &.cs-plus-left {
-                    animation: ios-parallax-left 20s ease-in-out infinite;
-                }
-                
-                &.cs-plus-right {
-                    animation: ios-parallax-right 25s ease-in-out infinite;
-                }
-            }
-            
-            &.in-view .cs-plus-group {
-                animation-play-state: running;
-            }
-        }
-    }
-}
-
-// CSS-based parallax animations for iOS
-@keyframes ios-parallax-left {
-    0%, 100% { 
-        transform: translate3d(0, 0, 0); 
-    }
-    50% { 
-        transform: translate3d(0, -30px, 0); 
-    }
-}
-
-@keyframes ios-parallax-right {
-    0%, 100% { 
-        transform: translate3d(0, 0, 0); 
-    }
-    50% { 
-        transform: translate3d(0, 20px, 0); 
-    }
-}
-
-// Alternative approach: Use CSS custom properties for smooth interpolation
-.level-up-section.css-parallax-enabled {
-    .cs-plus-group {
-        animation-play-state: paused;
-        
-        &.cs-plus-left {
-            --parallax-y: 0px;
-            transform: translate3d(0, var(--parallax-y), 0);
-        }
-        
-        &.cs-plus-right {
-            --parallax-y: 0px;
-            transform: translate3d(0, var(--parallax-y), 0);
         }
     }
 }
