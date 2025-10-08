@@ -13,9 +13,9 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
 
     <!-- If we're in production, defer the rest of the home page styles. In development, always load it. Otherwise the site will break when hot-reload is used. -->
     {% if kit.isProduction %}
-        <link rel="preload" href="/assets/css/local.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <link decoding="async" href="/assets/css/local.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript>
-            <link rel="stylesheet" href="/assets/css/local.css">
+            <link decoding="async" rel="stylesheet" href="/assets/css/local.css">
         </noscript>
         <!-- Page-specific JavaScript files for production -->
         <script src="/assets/js/parallax.js" defer ></script>
