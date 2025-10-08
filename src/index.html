@@ -17,6 +17,12 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
         <noscript>
             <link rel="stylesheet" href="/assets/css/local.css">
         </noscript>
+        <!-- Page-specific JavaScript files for production -->
+        <script src="/assets/js/parallax.js" defer ></script>
+        <script src="/assets/js/level-up-parallax.js" defer></script>
+        <script src="/assets/js/path-animation.js" defer></script>
+        <script src="/assets/js/right-fit-scroll.js" defer></script>
+        <script src="/assets/js/calendar-loader.js" defer></script>
 
     {% else %}
         <link rel="stylesheet" href="/assets/css/local.css"/>
@@ -25,6 +31,7 @@ tags: "sitemap" # content/content.json will make sure that all pages in content/
         <script src="/assets/js/level-up-parallax.js" defer></script>
         <script src="/assets/js/path-animation.js" defer></script>
         <script src="/assets/js/right-fit-scroll.js" defer></script>
+        <script src="/assets/js/calendar-loader.js" defer></script>
     {% endif %}
 
     <!-- Section-specific styles for homepage -->
