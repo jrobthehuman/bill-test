@@ -6,31 +6,38 @@
 (function() {
     'use strict';
 
-    // Configuration
-    const TABLET_BREAKPOINT = 768; // 48rem
-    
     let slideElements = [];
-    let isTabletOrDesktop = false;
     let ticking = false;
 
     // Initialize parallax scroll effects
     function initParallaxEffects() {
-        updateBreakpoint();
+        // Respect user's motion preferences
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            return;
+        }
+        
         slideElements = document.querySelectorAll('[data-scroll-trigger]');
         
-        if (slideElements.length === 0 || !isTabletOrDesktop) {
-            // Reset transforms on mobile or if no elements found
-            slideElements.forEach(element => {
-                element.style.transform = '';
-            });
+        if (slideElements.length === 0) {
             return;
         }
 
+        // Initial positioning - start elements off-screen
+        slideElements.forEach(element => {
+            const isRightSlide = element.classList.contains('cs-slide-from-right');
+            const isLeftSlide = element.classList.contains('cs-slide-from-left');
+            
+            if (isRightSlide || isLeftSlide) {
+                const isMobile = window.innerWidth < 768;
+                const maxOffset = isMobile ? (isRightSlide ? 200 : 300) : (isRightSlide ? 400 : 600);
+                const direction = isRightSlide ? 1 : -1;
+                element.style.transform = `translate3d(${maxOffset * direction}px, 0, 0)`;
+            }
+        });
+
         setupParallaxScrollListener();
         updateParallaxPositions();
-    }
-
-    // Parallax scroll listener with requestAnimationFrame
+    }    // Parallax scroll listener with requestAnimationFrame
     function setupParallaxScrollListener() {
         function update() {
             updateParallaxPositions();
@@ -44,19 +51,23 @@
             }
         }
         
+        // Use passive listeners for better mobile performance
         window.addEventListener('scroll', requestTick, { passive: true });
-        window.addEventListener('resize', requestTick);
+        window.addEventListener('resize', requestTick, { passive: true });
+        
+        // Additional event for mobile Safari
+        document.addEventListener('touchmove', requestTick, { passive: true });
     }
     
     // Update parallax positions based on scroll
     function updateParallaxPositions() {
-        if (!isTabletOrDesktop) return;
-        
         const windowHeight = window.innerHeight;
         
         slideElements.forEach(element => {
             const isRightSlide = element.classList.contains('cs-slide-from-right');
             const isLeftSlide = element.classList.contains('cs-slide-from-left');
+            
+            if (!isRightSlide && !isLeftSlide) return;
             
             // Get each element's position individually
             const elementRect = element.getBoundingClientRect();
@@ -76,11 +87,20 @@
                 
                 // Apply easing and calculate transforms
                 const easedProgress = easeOutCubic(progress);
-                const maxOffset = isRightSlide ? 400 : 600;
+                // Use smaller offsets on mobile screens
+                const isMobile = window.innerWidth < 768;
+                const maxOffset = isMobile ? (isRightSlide ? 200 : 300) : (isRightSlide ? 400 : 600);
                 const direction = isRightSlide ? 1 : -1;
                 const xOffset = maxOffset * direction * (1 - easedProgress);
                 
-                element.style.transform = `translateX(${xOffset}px)`;
+                // Use transform3d for better mobile performance
+                element.style.transform = `translate3d(${xOffset}px, 0, 0)`;
+            } else if (elementTop > startPoint) {
+                // Reset position when element is out of view
+                const isMobile = window.innerWidth < 768;
+                const resetMaxOffset = isMobile ? (isRightSlide ? 200 : 300) : (isRightSlide ? 400 : 600);
+                const resetDirection = isRightSlide ? 1 : -1;
+                element.style.transform = `translate3d(${resetMaxOffset * resetDirection}px, 0, 0)`;
             }
         });
     }
@@ -90,38 +110,25 @@
         return 1 - Math.pow(1 - t, 3);
     }
 
-    // Update breakpoint check
-    function updateBreakpoint() {
-        isTabletOrDesktop = window.innerWidth >= TABLET_BREAKPOINT;
-    }
-
     // Handle window resize
     function handleResize() {
-        updateBreakpoint();
         initParallaxEffects();
-    }
-
-    // Respect user's motion preferences
-    function shouldEnableAnimations() {
-        return !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     }
 
     // Initialize when DOM is ready
     function init() {
-        if (shouldEnableAnimations()) {
-            if (document.readyState === 'loading') {
-                document.addEventListener('DOMContentLoaded', initParallaxEffects);
-            } else {
-                initParallaxEffects();
-            }
-
-            // Handle window resize
-            let resizeTimeout;
-            window.addEventListener('resize', () => {
-                clearTimeout(resizeTimeout);
-                resizeTimeout = setTimeout(handleResize, 250);
-            });
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initParallaxEffects);
+        } else {
+            initParallaxEffects();
         }
+
+        // Handle window resize
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(handleResize, 250);
+        });
     }
 
     // Start the script
