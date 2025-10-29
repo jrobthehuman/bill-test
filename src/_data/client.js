@@ -19,7 +19,7 @@ module.exports = {
         alma: "https://secure.helloalma.com/providers/bill-deggs/",
     },
     //! Make sure you include the file protocol (e.g. https://) and that NO TRAILING SLASH is included
-    domain: "https://deggscounselorsupervision.com",
+    domain: "https://billdeggs.com",
     // Passing the isProduction variable for use in HTML templates
     isProduction: process.env.ELEVENTY_ENV === "PROD",
 };
