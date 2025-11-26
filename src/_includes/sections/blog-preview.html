@@ -1,0 +1,51 @@
+<!-- ============================================ -->
+<!--                Blog Preview               -->
+<!-- ============================================ -->
+<link rel="stylesheet" href="/assets/css/blog-preview.css">
+<section id="blog-preview">
+    <div class="cs-container">
+        <div class="cs-header">
+            <h2 class="title">Upcoming Events</h2>
+        </div>
+        <div class="blog-group">
+            {% if collections.post | length == 0 %}
+                <p class="no-posts">No blog posts available.</p>
+            {% else %}
+                {% set latestPosts = collections.post | reverse %}
+                {%- for post in latestPosts.slice(0, 3) -%}
+                <div class="blog-block">
+                    <a href="{{ post.url }}" class="blog-picture-link">
+                        <picture class="blog-picture">
+                            {% if post.data.image %}
+                            <source media="(max-width: 600px)" srcset="{% getUrl post.data.image | resize({ width: 600, height: 365 }) | avif %}" type="image/avif">
+                            <source media="(max-width: 600px)" srcset="{% getUrl post.data.image | resize({ width: 600, height: 365 }) | webp %}" type="image/webp">
+                            <source media="(max-width: 600px)" srcset="{% getUrl post.data.image | resize({ width: 600, height: 365 }) | jpeg %}" type="image/jpeg">
+                            <source media="(max-width: 1024px)" srcset="{% getUrl post.data.image | resize({ width: 600, height: 365 }) | avif %}" type="image/avif">
+                            <source media="(max-width: 1024px)" srcset="{% getUrl post.data.image | resize({ width: 600, height: 365 }) | webp %}" type="image/webp">
+                            <source media="(max-width: 1024px)" srcset="{% getUrl post.data.image | resize({ width: 600, height: 365 }) | jpeg %}" type="image/jpeg">
+                            <source media="(min-width: 1024px)" srcset="{% getUrl post.data.image | resize({ width: 600, height: 365 }) | avif %}" type="image/avif">
+                            <source media="(min-width: 1024px)" srcset="{% getUrl post.data.image | resize({ width: 600, height: 365 }) | webp %}" type="image/webp">
+                            <source media="(min-width: 1024px)" srcset="{% getUrl post.data.image | resize({ width: 600, height: 365 }) | jpeg %}" type="image/jpeg">
+                            <img src="{% getUrl post.data.image | resize({ width: 600, height: 365 }) | jpeg %}" alt="{{ post.data.imageAlt or post.data.title }}" width="600" height="365" loading="lazy" decoding="async">
+                            {% endif %}
+                        </picture>
+                    </a>
+                    <div class="blog-content">
+                        <h3 class="blog-title">
+                            <a href="{{ post.url }}">{{ post.data.title }}</a>
+                        </h3>
+                        <p class="blog-text">
+                            {{ post.data.description }}
+                        </p>
+                    </div>
+                </div>
+                {%- endfor -%}
+            {% endif %}
+        </div>
+        {% if collections.post | length > 3 %}
+        <div class="blog-button-wrapper">
+            <a href="/blog/" class="cs-button-solid">See More</a>
+        </div>
+        {% endif %}
+    </div>
+</section>

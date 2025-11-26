@@ -1,0 +1,171 @@
+/*-- -------------------------- -->
+<---        Blog Preview        -->
+<--- -------------------------- -*/
+
+@media only screen and (min-width: 0rem) {
+    #blog-preview {
+        padding: var(--sectionPadding);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: clamp(3rem, 6vw, 5rem);
+        align-self: stretch;
+        background-color: var(--white);
+
+        .cs-container {
+            width: 100%;
+            max-width: (1280/16rem);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(3rem, 6vw, 5rem);
+        }
+
+        .cs-header {
+            width: 100%;
+            max-width: (768/16rem);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .blog-group {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+        }
+
+        .blog-block {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2rem;
+        }
+
+        .blog-picture-link {
+            display: block;
+            text-decoration: none;
+            transition: transform 0.3s ease;
+            border-radius: (32/16em);
+            overflow: hidden;
+            width: 100%;
+            aspect-ratio: 394.667 / 240;
+
+            &:hover {
+                transform: scale(1.02);
+            }
+        }
+
+        .blog-picture {
+            position: relative;
+            display: block;
+            width: 100%;
+            height: 100%;
+
+            img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                object-position: center;
+                display: block;
+            }
+        }
+
+        .blog-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            width: 100%;
+        }
+
+        .blog-title {
+            font-family: var(--headerFont);
+            font-weight: 700;
+            font-size: clamp(1.75rem, 2.5vw, 2rem);
+            line-height: 1.3;
+            letter-spacing: -0.02em;
+            color: var(--neutralDarkest);
+            margin: 0;
+
+            a {
+                color: inherit;
+                text-decoration: none;
+                
+                &:hover {
+                    color: var(--primary);
+                }
+            }
+        }
+
+        .blog-text {
+            font-family: var(--bodyFont);
+            font-weight: 400;
+            font-size: var(--bodyFontSize);
+            line-height: 1.5;
+            color: var(--neutralDarkest);
+            margin: 0;
+        }
+
+        .blog-button-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    }
+}
+
+/* Tablet - 768px */
+@media only screen and (min-width: 48rem) {
+    #blog-preview {
+        .blog-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 3rem;
+        }
+
+        .blog-block {
+            flex: none;
+        }
+    }
+}
+
+/* Desktop - 1024px */
+@media only screen and (min-width: 64rem) {
+    #blog-preview {
+        .cs-header {
+            gap: 1.5rem;
+        }
+
+        .blog-group {
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+    }
+}
+
+/* Dark Mode */
+@media only screen and (min-width: 0rem) {
+    body.dark-mode {
+        #blog-preview {
+            background-color: var(--neutralDarkest);
+
+            .blog-title {
+                color: var(--bodyTextColorWhite);
+
+                a {
+                    color: inherit;
+                    
+                    &:hover {
+                        color: var(--primary);
+                    }
+                }
+            }
+
+            .blog-text {
+                color: var(--bodyTextColorWhite);
+            }
+        }
+    }
+}
